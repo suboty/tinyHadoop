@@ -150,6 +150,37 @@ su - student
 source ~/.bashrc
 ```
 
+### Step 8. Prepare PySpark
+Read `README_spark_ru.md` or english version (coming soon).
+
+After this running, run PySpark shell:
+
+```bash
+su - student
+source /opt/tinyhadoop-pyspark-console/student-env.sh
+pyspark --master 'local[2]' --conf spark.ui.enabled=false
+```
+
+And we can check PySpark (run all this command separately in shell):
+
+```python
+from pathlib import Path
+
+print(f"Spark {spark.version}, master: {sc.master}")
+
+assert sc.parallelize([1, 2, 3], 2).map(lambda n: n * 2).collect() == [2, 4, 6]
+
+data = (Path.home() / "pyspark/input").as_uri()
+assert sc.textFile(data + "/rdd/text.txt").count() == 3
+
+people = spark.read.parquet(data + "/batch/people.parquet")
+assert people.count() == 3
+people.show()
+
+assert sc.textFile("hdfs://localhost:9000/user/student/pyspark/input/rdd/text.txt").count() == 3
+```
+
+
 ## License
 
 **MIT** — use it freely, keep the copyright notice.
