@@ -8,3 +8,7 @@ Matherials:
 - Kafka - [lab in Russian](ru/3_Kafka.md)
 - Cassandra - [lab in Russian](ru/4_Cassandra.md)
 - HBase - [lab in Russian](ru/5_HBase.md)
+- PySPark - we have three labs:
+  - RDD [lab in Russian](ru/6_PySpark_RDD.md)
+  - DataFrame [lab in Russian](ru/7_PySpark_DataFrame.md)
+  - Streaming [lab in Russian](ru/8_PySpark_Streaming.md)
